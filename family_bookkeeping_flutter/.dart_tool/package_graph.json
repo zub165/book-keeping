@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "family_bookkeeping_flutter",
-      "version": "1.0.5+6",
+      "version": "1.0.6+7",
       "dependencies": [
         "cached_network_image",
         "connectivity_plus",
