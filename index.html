@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Family Bookkeeping - Smart Family Finance Management</title>
-    <meta name="description" content="Track expenses, mileage, hours, and family finances with our comprehensive bookkeeping app. Import/Export data, analytics, and secure cloud sync.">
-    <meta name="keywords" content="family bookkeeping, expense tracking, mileage log, hours tracking, family finance, budget management">
-    <link rel="icon" type="image/png" href="assets/icons/app_icon.png">
+    <meta name="description" content="Family Bookkeeping - Central family financial management with AI-powered insights. Track expenses, income, deductions, and depreciation according to IRS guidelines.">
+    <meta name="keywords" content="family bookkeeping, expense tracking, financial management, IRS compliance, family finance, AI bookkeeping">
+    <meta name="author" content="Innovators Generation">
+    <meta property="og:title" content="Family Bookkeeping - AI-Powered Financial Management">
+    <meta property="og:description" content="Central family bookkeeping system with AI insights. Track expenses, income, deductions, and depreciation.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://zub165.github.io/book-keeping/assets/family-bookkeeping-og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Family Bookkeeping - AI-Powered Central Family Financial Management</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <style>
         * {
             margin: 0;
@@ -14,243 +20,308 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+        :root {
+            --primary-color: #2E7D32;
+            --secondary-color: #4CAF50;
+            --accent-color: #66BB6A;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.2);
         }
 
-        .container {
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        .nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 0;
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             font-size: 1.5rem;
             font-weight: bold;
-            color: #2E7D32;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .nav-links {
             display: flex;
-            list-style: none;
             gap: 2rem;
+            list-style: none;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #333;
+            color: var(--text-dark);
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: color 0.3s;
         }
 
         .nav-links a:hover {
-            color: #4CAF50;
+            color: var(--primary-color);
         }
 
         /* Hero Section */
         .hero {
-            padding: 120px 0 80px;
+            background: var(--gradient-1);
+            color: var(--white);
+            padding: 6rem 2rem;
             text-align: center;
-            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         .hero h1 {
             font-size: 3.5rem;
-            font-weight: 700;
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s;
         }
 
         .hero p {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 2rem;
-            opacity: 0.9;
+            opacity: 0.95;
+            animation: fadeInUp 1s 0.2s both;
         }
 
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 15px 30px;
-            border: none;
+        .ai-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
             border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s 0.4s both;
+        }
+
+        /* Download Buttons */
+        .download-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .download-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .download-card.ios::before {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+        }
+
+        .download-card.android::before {
+            background: linear-gradient(135deg, #3DDC84 0%, #2E7D32 100%);
+        }
+
+        .download-card.web::before {
+            background: linear-gradient(135deg, #4285F4 0%, #1976D2 100%);
+        }
+
+        .download-card.policy::before {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        }
+
+        .download-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .download-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .download-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            }
+            
+            .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient-1);
+            color: var(--white);
             text-decoration: none;
-            transition: all 0.3s ease;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            font-size: 1rem;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #4CAF50, #2E7D32);
-            color: white;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.4);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
+            background: var(--primary-color);
+            color: var(--white);
         }
 
         /* Features Section */
         .features {
-            padding: 80px 0;
-            background: white;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
         }
 
         .section-title {
             text-align: center;
             font-size: 2.5rem;
-            font-weight: 700;
-            color: #2E7D32;
             margin-bottom: 3rem;
+            color: var(--text-dark);
         }
 
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
         }
 
         .feature-card {
-            background: #f8f9fa;
+            background: var(--white);
             padding: 2rem;
             border-radius: 15px;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid #e9ecef;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
         }
 
         .feature-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            border-color: #4CAF50;
         }
 
         .feature-icon {
             font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
+                margin-bottom: 1rem;
+            color: var(--primary-color);
+            }
+            
         .feature-card h3 {
-            color: #2E7D32;
-            margin-bottom: 1rem;
             font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+            
+        /* AI Section */
+        .ai-section {
+            background: var(--gradient-2);
+            color: var(--white);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
         }
 
-        .feature-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        /* Stats Section */
-        .stats {
-            padding: 60px 0;
-            background: linear-gradient(135deg, #2E7D32, #4CAF50);
-            color: white;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
+        .ai-content {
+            max-width: 1200px;
+            margin: 0 auto;
             text-align: center;
         }
 
-        .stat-item h3 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-item p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        /* Screenshots Section */
-        .screenshots {
-            padding: 80px 0;
-            background: #f8f9fa;
-        }
-
-        .screenshots-grid {
+        .ai-features {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
 
-        .screenshot {
-            background: white;
+        .ai-feature {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
             border-radius: 15px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Share Section */
+        .share-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 2rem;
             text-align: center;
         }
 
-        .screenshot img {
-            width: 100%;
-            max-width: 200px;
-            height: auto;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-        }
-
-        /* Download Section */
-        .download {
-            padding: 80px 0;
-            background: white;
-            text-align: center;
-        }
-
-        .download-buttons {
+        .share-buttons {
             display: flex;
             gap: 1rem;
             justify-content: center;
@@ -258,90 +329,77 @@
             margin-top: 2rem;
         }
 
-        .download-btn {
-            background: linear-gradient(135deg, #2196F3, #1976D2);
-            color: white;
-            padding: 20px 40px;
-            border-radius: 15px;
-            text-decoration: none;
+        .share-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+            transition: transform 0.3s;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 0.5rem;
         }
 
-        .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        .share-btn:hover {
+            transform: scale(1.05);
         }
 
-        .download-btn.ios {
-            background: linear-gradient(135deg, #000, #333);
+        .share-btn.facebook {
+            background: #1877F2;
+            color: white;
         }
 
-        .download-btn.ios:hover {
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        .share-btn.twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+
+        .share-btn.linkedin {
+            background: #0077B5;
+            color: white;
+        }
+
+        .share-btn.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .share-btn.email {
+            background: var(--primary-color);
+            color: white;
         }
 
         /* Footer */
-        .footer {
-            background: #2c3e50;
-            color: white;
-            padding: 40px 0;
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 3rem 2rem;
             text-align: center;
         }
 
         .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
             gap: 2rem;
-            margin-bottom: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
         }
 
-        .footer-section h3 {
-            color: #4CAF50;
-            margin-bottom: 1rem;
-        }
-
-        .footer-section a {
-            color: #bdc3c7;
+        .footer-links a {
+            color: var(--white);
             text-decoration: none;
-            transition: color 0.3s ease;
+            opacity: 0.8;
+            transition: opacity 0.3s;
         }
 
-        .footer-section a:hover {
-            color: #4CAF50;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid #34495e;
-            padding-top: 2rem;
-            margin-top: 2rem;
-            color: #bdc3c7;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .download-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
+        .footer-links a:hover {
+            opacity: 1;
         }
 
         /* Animations */
@@ -356,329 +414,477 @@
             }
         }
 
-        .fade-in-up {
-            animation: fadeInUp 0.6s ease-out;
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
-        /* Scroll indicator */
-        .scroll-indicator {
+        /* Copy Link Feature */
+        .copy-link-container {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .copy-link-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .copy-success {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* AI Chat Widget */
+        .ai-chat-widget {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.2);
-            z-index: 1001;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: transform 0.3s;
         }
 
-        .scroll-progress {
-            height: 100%;
-            background: linear-gradient(90deg, #4CAF50, #2E7D32);
-            width: 0%;
-            transition: width 0.1s ease;
+        .ai-chat-widget:hover {
+            transform: scale(1.1);
+        }
+
+        .ai-chat-widget span {
+            font-size: 2rem;
         }
     </style>
 </head>
 <body>
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-indicator">
-        <div class="scroll-progress" id="scrollProgress"></div>
-    </div>
-
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav container">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
             <div class="logo">
-                <span>📱</span>
+                <span>📊</span>
                 <span>Family Bookkeeping</span>
-            </div>
+                                    </div>
             <ul class="nav-links">
-                <li><a href="https://zub165.github.io/family-bookkeeping-react/" target="_blank">🌐 Web App</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#screenshots">Screenshots</a></li>
                 <li><a href="#download">Download</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#ai">AI Features</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="delete-account.html">Delete Account</a></li>
             </ul>
-        </nav>
-    </header>
+                                    </div>
+    </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <h1 class="fade-in-up">Smart Family Finance Management</h1>
-            <p class="fade-in-up">Track expenses, mileage, hours, and family finances with our comprehensive bookkeeping app. Import/Export data, analytics, and secure cloud sync.</p>
-            <div class="cta-buttons fade-in-up">
-                <a href="https://zub165.github.io/family-bookkeeping-react/" class="btn btn-primary" target="_blank">
-                    <span>🌐</span>
-                    Use Web App
-                </a>
-                <a href="#download" class="btn btn-secondary">
-                    <span>📱</span>
-                    Download App
-                </a>
-                <a href="#features" class="btn btn-secondary">
-                    <span>🔍</span>
-                    Learn More
-                </a>
-            </div>
-        </div>
+        <div class="hero-content">
+            <div class="ai-badge">🤖 AI-Powered Financial Management</div>
+            <h1>Family Bookkeeping</h1>
+            <p>Central family financial management with AI-powered insights. Track expenses, income, deductions, and depreciation according to IRS guidelines.</p>
+            <a href="#download" class="btn">Get Started</a>
+                                    </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download-section">
+        <h2 class="section-title">Download Family Bookkeeping</h2>
+        <div class="download-grid">
+            <!-- iOS App -->
+            <div class="download-card ios">
+                <div class="download-icon">📱</div>
+                <h3>iOS App</h3>
+                <p>Download from Apple App Store for iPhone and iPad</p>
+                <a href="https://apps.apple.com/app/family-bookkeeping/id6754179471" target="_blank" class="btn btn-secondary">Download for iOS</a>
+                <div class="copy-link-container">
+                    <input type="text" class="copy-link-input" value="https://apps.apple.com/app/family-bookkeeping/id6754179471" readonly id="ios-link">
+                    <button class="copy-btn" onclick="copyLink('ios-link')">Copy</button>
+                        </div>
+                    </div>
+
+            <!-- Android App -->
+            <div class="download-card android">
+                <div class="download-icon">🤖</div>
+                <h3>Android App</h3>
+                <p>Download from Google Play Store for Android devices</p>
+                <a href="https://play.google.com/store/apps/details?id=com.innnovatorsgeneration.familyBookkeepingFlutter" target="_blank" class="btn btn-secondary">Download for Android</a>
+                <div class="copy-link-container">
+                    <input type="text" class="copy-link-input" value="https://play.google.com/store/apps/details?id=com.innnovatorsgeneration.familyBookkeepingFlutter" readonly id="android-link">
+                    <button class="copy-btn" onclick="copyLink('android-link')">Copy</button>
+                        </div>
+                    </div>
+
+            <!-- Web App -->
+            <div class="download-card web">
+                <div class="download-icon">🌐</div>
+                <h3>Web Application</h3>
+                <p>Access Family Bookkeeping from any browser - No download required</p>
+                <a href="https://zub165.github.io/family-bookkeeping-react/" target="_blank" class="btn btn-secondary">Open Web App</a>
+                <div class="copy-link-container">
+                    <input type="text" class="copy-link-input" value="https://zub165.github.io/family-bookkeeping-react/" readonly id="web-link">
+                    <button class="copy-btn" onclick="copyLink('web-link')">Copy</button>
+                            </div>
+                                        </div>
+
+            <!-- Privacy Policy -->
+            <div class="download-card policy">
+                <div class="download-icon">🔒</div>
+                <h3>Privacy Policy</h3>
+                <p>Read our comprehensive privacy policy and data protection information</p>
+                <a href="privacy.html" target="_blank" class="btn btn-secondary">View Privacy Policy</a>
+                <div class="copy-link-container">
+                    <input type="text" class="copy-link-input" value="https://zub165.github.io/book-keeping/privacy.html" readonly id="privacy-link">
+                    <button class="copy-btn" onclick="copyLink('privacy-link')">Copy</button>
+                                        </div>
+                                    </div>
+                                </div>
     </section>
 
     <!-- Features Section -->
     <section id="features" class="features">
-        <div class="container">
-            <h2 class="section-title">Powerful Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">💰</div>
-                    <h3>Expense Tracking</h3>
-                    <p>Track family expenses with categories, descriptions, and detailed reporting. Set budgets and get alerts when limits are exceeded.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🚗</div>
-                    <h3>Mileage Logging</h3>
-                    <p>Record business and personal miles with purpose tracking. Perfect for tax deductions and expense reimbursement.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏰</div>
-                    <h3>Hours Tracking</h3>
-                    <p>Monitor work hours and activities across family members. Track overtime, breaks, and project-specific time.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👥</div>
-                    <h3>Family Management</h3>
-                    <p>Add and manage family members with role-based permissions. Keep everyone's finances organized in one place.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Analytics & Reports</h3>
-                    <p>Comprehensive analytics with charts and insights. Understand spending patterns and financial trends.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📤</div>
-                    <h3>Import/Export</h3>
-                    <p>Export data to CSV/Excel and import from external sources. Seamless data migration and backup capabilities.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">☁️</div>
-                    <h3>Cloud Sync</h3>
-                    <p>Secure cloud synchronization keeps your data safe and accessible across all devices. Hybrid local-first architecture.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Privacy & Security</h3>
-                    <p>Your data is encrypted and secure. Full control over your information with GDPR compliance and privacy controls.</p>
-                </div>
-            </div>
-        </div>
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Expense Tracking</h3>
+                <p>Track all family expenses with categories, dates, and notes. Full CRUD operations for easy management.</p>
+                                    </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Income Management</h3>
+                <p>Record income from multiple sources: Salary, Business, Investment, Rental, and more.</p>
+                                </div>
+            <div class="feature-card">
+                <div class="feature-icon">📉</div>
+                <h3>Tax Deductions</h3>
+                <p>Track tax deductions: Medical, Charitable, Education, Business, Home Office, and more.</p>
+                            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏢</div>
+                <h3>IRS-Compliant Depreciation</h3>
+                <p>Calculate asset depreciation using MACRS, Straight-Line, Section 179, and Bonus Depreciation methods.</p>
+                                    </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>Mileage Tracking</h3>
+                <p>Track business and personal miles for tax purposes and reimbursement.</p>
+                                </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Hours Tracking</h3>
+                <p>Log work hours and activities for time management and reporting.</p>
+                            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                <h3>Family Management</h3>
+                <p>Manage up to 4 kids + 1 spouse free. Additional members available with subscription.</p>
+                                    </div>
+            <div class="feature-card">
+                <div class="feature-icon">☁️</div>
+                <h3>Hybrid Storage</h3>
+                <p>Local-first with optional cloud sync. All data encrypted and private.</p>
+                                </div>
+                            </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <h3>1.0.5+6</h3>
-                    <p>Latest Version</p>
-                </div>
-                <div class="stat-item">
-                    <h3>100%</h3>
-                    <p>Offline Capable</p>
-                </div>
-                <div class="stat-item">
-                    <h3>4+</h3>
-                    <p>Core Features</p>
-                </div>
-                <div class="stat-item">
-                    <h3>24/7</h3>
-                    <p>Data Access</p>
-                </div>
-            </div>
-        </div>
+    <!-- AI Section -->
+    <section id="ai" class="ai-section">
+        <div class="ai-content">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">🤖 AI-Powered Features</h2>
+            <p style="font-size: 1.2rem; opacity: 0.95; margin-bottom: 2rem;">Leveraging advanced AI for intelligent financial insights</p>
+            <div class="ai-features">
+                <div class="ai-feature">
+                    <h3>🧠 Smart Categorization</h3>
+                    <p>AI automatically categorizes expenses and suggests optimal tax deduction categories</p>
+                                    </div>
+                <div class="ai-feature">
+                    <h3>📊 Predictive Analytics</h3>
+                    <p>Get AI-powered spending predictions and budget recommendations</p>
+                                </div>
+                <div class="ai-feature">
+                    <h3>💡 Tax Optimization</h3>
+                    <p>AI suggests tax-saving opportunities based on your financial patterns</p>
+                            </div>
+                <div class="ai-feature">
+                    <h3>🔍 Anomaly Detection</h3>
+                    <p>AI detects unusual spending patterns and alerts you to potential issues</p>
+                        </div>
+                <div class="ai-feature">
+                    <h3>📈 Trend Analysis</h3>
+                    <p>Advanced AI analyzes your financial trends and provides actionable insights</p>
+                    </div>
+                <div class="ai-feature">
+                    <h3>🎯 Personalized Recommendations</h3>
+                    <p>AI provides personalized financial recommendations based on your family's spending habits</p>
+                            </div>
+                            </div>
+                        </div>
     </section>
 
-    <!-- Screenshots Section -->
-    <section id="screenshots" class="screenshots">
-        <div class="container">
-            <h2 class="section-title">App Screenshots</h2>
-            <div class="screenshots-grid">
-                <div class="screenshot">
-                    <div style="background: linear-gradient(135deg, #4CAF50, #2E7D32); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
-                        📱 Dashboard View
-                    </div>
-                    <h4>Dashboard</h4>
-                    <p>Overview of all your financial data</p>
-                </div>
-                <div class="screenshot">
-                    <div style="background: linear-gradient(135deg, #2196F3, #1976D2); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
-                        📊 Analytics
-                    </div>
-                    <h4>Analytics</h4>
-                    <p>Detailed reports and insights</p>
-                </div>
-                <div class="screenshot">
-                    <div style="background: linear-gradient(135deg, #FF9800, #F57C00); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
-                        ⚙️ Settings
-                    </div>
-                    <h4>Settings</h4>
-                    <p>Configure your preferences</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download" class="download">
-        <div class="container">
-            <h2 class="section-title">Download Family Bookkeeping</h2>
-            <p>Available for Android and iOS devices. Get started with your family's financial management today!</p>
-            
-            <div class="download-buttons">
-                <a href="https://play.google.com/store/apps/details?id=com.familybookkeeping.app" class="download-btn">
-                    <span>🤖</span>
-                    <div>
-                        <div style="font-size: 0.9rem; opacity: 0.8;">Get it on</div>
-                        <div style="font-weight: 700;">Google Play</div>
-                    </div>
-                </a>
-                <a href="https://apps.apple.com/app/family-bookkeeping/id1234567890" class="download-btn ios">
-                    <span>🍎</span>
-                    <div>
-                        <div style="font-size: 0.9rem; opacity: 0.8;">Download on the</div>
-                        <div style="font-weight: 700;">App Store</div>
-                    </div>
-                </a>
-                <a href="https://zub165.github.io/family-bookkeeping-react/" class="download-btn" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
-                    <span>🌐</span>
-                    <div>
-                        <div style="font-size: 0.9rem; opacity: 0.8;">Use Online</div>
-                        <div style="font-weight: 700;">Web App</div>
-                    </div>
-                </a>
-            </div>
-
-            <div style="margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 15px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                <h3 style="color: #2E7D32; margin-bottom: 1rem;">📋 App Store Submission Ready</h3>
-                <p style="color: #666; margin-bottom: 1rem;">Your app is ready for submission to both Google Play Store and Apple App Store with:</p>
-                <ul style="text-align: left; color: #666; line-height: 1.8;">
-                    <li>✅ Android App Bundle (AAB) - 44.5 MB</li>
-                    <li>✅ iOS App Bundle - Ready for IPA creation</li>
-                    <li>✅ Privacy Policy & Terms of Service</li>
-                    <li>✅ App Store metadata and descriptions</li>
-                    <li>✅ Version 1.0.5+6 with all features</li>
-                </ul>
-            </div>
-
-            <!-- Developer Build Files Section -->
-            <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, #e3f2fd, #f3e5f5); border-radius: 15px; max-width: 800px; margin-left: auto; margin-right: auto;">
-                <h3 style="color: #1976D2; margin-bottom: 1rem; text-align: center;">🔧 Developer Build Files</h3>
-                <p style="color: #666; margin-bottom: 1.5rem; text-align: center;">For app store submission and development purposes:</p>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
-                    <div style="background: white; padding: 1.5rem; border-radius: 10px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                        <div style="font-size: 2rem; margin-bottom: 1rem;">📦</div>
-                        <h4 style="color: #1976D2; margin-bottom: 0.5rem;">Android AAB</h4>
-                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Google Play Store submission file</p>
-                        <a href="https://github.com/zub165/book-keeping/raw/master/family_bookkeeping_flutter/build/app/outputs/bundle/release/app-release.aab" 
-                           style="background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-block;">
-                            Download AAB
-                        </a>
-                    </div>
-                    
-                    <div style="background: white; padding: 1.5rem; border-radius: 10px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-                        <div style="font-size: 2rem; margin-bottom: 1rem;">📱</div>
-                        <h4 style="color: #1976D2; margin-bottom: 0.5rem;">iOS App</h4>
-                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">App Store submission bundle</p>
-                        <a href="https://github.com/zub165/book-keeping/raw/master/family_bookkeeping_flutter/build/ios/iphoneos/Runner.app" 
-                           style="background: linear-gradient(135deg, #2196F3, #1976D2); color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-block;">
-                            Download iOS
-                        </a>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 1.5rem; padding: 1rem; background: #fff3e0; border-radius: 10px; border-left: 4px solid #ff9800;">
-                    <p style="color: #e65100; margin: 0; font-weight: 500; font-size: 0.9rem;">
-                        <strong>📝 Note:</strong> These are build files for app store submission. End users should download from the official app stores above.
-                    </p>
-                </div>
-            </div>
-
-            <!-- HTML Applications Section -->
-            <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 15px; max-width: 800px; margin-left: auto; margin-right: auto;">
-                <h3 style="color: #2E7D32; margin-bottom: 1rem; text-align: center;">📄 HTML Applications</h3>
-                <p style="color: #666; margin-bottom: 2rem; text-align: center;">Essential web pages for your Family Bookkeeping app:</p>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center;">
-                        <div style="font-size: 2rem; margin-bottom: 1rem;">🔒</div>
-                        <h4 style="color: #2E7D32; margin-bottom: 0.5rem;">Privacy Policy</h4>
-                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Comprehensive privacy policy with GDPR compliance and data protection information.</p>
-                        <a href="privacy.html" style="background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-                            View Privacy Policy
-                        </a>
-                    </div>
-                    
-                    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center;">
-                        <div style="font-size: 2rem; margin-bottom: 1rem;">🗑️</div>
-                        <h4 style="color: #2E7D32; margin-bottom: 0.5rem;">Delete Account</h4>
-                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Account deletion instructions and data removal process for users.</p>
-                        <a href="delete-account.html" style="background: linear-gradient(135deg, #f44336, #d32f2f); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-                            Delete Account Page
-                        </a>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 2rem; padding: 1rem; background: #e3f2fd; border-radius: 10px; border-left: 4px solid #2196F3;">
-                    <p style="color: #1976D2; margin: 0; font-weight: 500;">
-                        <strong>📱 App Store Requirements:</strong> These HTML pages are required for app store submissions and provide users with essential information about privacy and account management.
-                    </p>
-                </div>
-            </div>
-        </div>
+    <!-- Share Section -->
+    <section class="share-section">
+        <h2 class="section-title">Share Family Bookkeeping</h2>
+        <p style="color: var(--text-light); margin-bottom: 1rem;">Share this page with your family and friends</p>
+        <div class="copy-link-container" style="max-width: 600px; margin: 0 auto;">
+            <input type="text" class="copy-link-input" value="https://zub165.github.io/book-keeping/" readonly id="main-link">
+            <button class="copy-btn" onclick="copyLink('main-link')">Copy Link</button>
+            <span class="copy-success" id="copy-success" style="display: none;">✓ Copied!</span>
+                            </div>
+        <div class="share-buttons">
+            <button class="share-btn facebook" onclick="shareOnFacebook()">
+                <span>📘</span> Facebook
+                                    </button>
+            <button class="share-btn twitter" onclick="shareOnTwitter()">
+                <span>🐦</span> Twitter
+                                    </button>
+            <button class="share-btn linkedin" onclick="shareOnLinkedIn()">
+                <span>💼</span> LinkedIn
+                                    </button>
+            <button class="share-btn whatsapp" onclick="shareOnWhatsApp()">
+                <span>💬</span> WhatsApp
+                                    </button>
+            <button class="share-btn email" onclick="shareViaEmail()">
+                <span>✉️</span> Email
+                                </button>
+                            </div>
     </section>
 
     <!-- Footer -->
-    <footer id="contact" class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>📱 Family Bookkeeping</h3>
-                    <p>Smart family finance management for the modern household. Track, analyze, and optimize your family's financial health.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>🔗 Quick Links</h3>
-                    <p><a href="privacy.html">Privacy Policy</a></p>
-                    <p><a href="delete-account.html">Delete Account</a></p>
-                    <p><a href="#features">Features</a></p>
-                    <p><a href="#download">Download</a></p>
-                </div>
-                <div class="footer-section">
-                    <h3>📞 Contact</h3>
-                    <p><strong>Email:</strong> zub165@yahoo.com</p>
-                    <p><strong>Support:</strong> zub165@yahoo.com</p>
-                    <p><strong>Website:</strong> familybookkeeping.app</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Family Bookkeeping. All rights reserved. | Version 1.0.5+6</p>
-            </div>
-        </div>
+    <footer>
+        <div class="footer-content">
+            <h3 style="margin-bottom: 1rem;">Family Bookkeeping</h3>
+            <p style="opacity: 0.8; margin-bottom: 2rem;">Central family financial management with AI-powered insights</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="delete-account.html">Delete Account</a>
+                <a href="https://zub165.github.io/family-bookkeeping-react/">Web App</a>
+                <a href="mailto:zub165@yahoo.com">Contact Us</a>
+                            </div>
+            <p style="margin-top: 2rem; opacity: 0.6; font-size: 0.9rem;">
+                © 2024 Innovators Generation. All rights reserved.
+            </p>
+                                </div>
     </footer>
 
+    <!-- AI Chat Widget -->
+    <div class="ai-chat-widget" onclick="openAIChat()" title="AI Assistant">
+        <span>🤖</span>
+                                </div>
+                                
     <script>
-        // Scroll progress indicator
-        window.addEventListener('scroll', () => {
-            const scrollProgress = document.getElementById('scrollProgress');
-            const scrollTop = window.pageYOffset;
-            const docHeight = document.body.offsetHeight - window.innerHeight;
-            const scrollPercent = (scrollTop / docHeight) * 100;
-            scrollProgress.style.width = scrollPercent + '%';
-        });
+        // Copy Link Functionality
+        function copyLink(inputId) {
+            const input = document.getElementById(inputId);
+            input.select();
+            input.setSelectionRange(0, 99999);
+            
+            navigator.clipboard.writeText(input.value).then(() => {
+                const successMsg = document.getElementById('copy-success');
+                if (successMsg) {
+                    successMsg.style.display = 'inline';
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 2000);
+                }
+                showToast('Link copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                showToast('Failed to copy. Please try again.');
+            });
+        }
 
-        // Smooth scrolling for navigation links
+        // Share Functions
+        const currentUrl = window.location.href;
+        const shareText = 'Check out Family Bookkeeping - AI-Powered Central Family Financial Management!';
+        const shareTitle = 'Family Bookkeeping - AI-Powered Financial Management';
+
+        function shareOnFacebook() {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnTwitter() {
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnLinkedIn() {
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnWhatsApp() {
+            const url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + currentUrl)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareViaEmail() {
+            const subject = encodeURIComponent(shareTitle);
+            const body = encodeURIComponent(shareText + '\n\n' + currentUrl);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        // AI Chat Functionality
+        function openAIChat() {
+            // AI Chat Interface (can be enhanced with actual AI integration)
+            const chatWindow = document.createElement('div');
+            chatWindow.id = 'ai-chat-window';
+            chatWindow.style.cssText = `
+                position: fixed;
+                bottom: 90px;
+                right: 20px;
+                width: 350px;
+                height: 500px;
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                z-index: 10000;
+                display: flex;
+                flex-direction: column;
+                animation: slideUp 0.3s ease;
+            `;
+            
+            chatWindow.innerHTML = `
+                <div style="background: var(--gradient-1); color: white; padding: 1.5rem; border-radius: 20px 20px 0 0; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0;">🤖 AI Assistant</h3>
+                    <button onclick="closeAIChat()" style="background: rgba(255,255,255,0.2); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">×</button>
+                                    </div>
+                <div id="ai-chat-messages" style="flex: 1; padding: 1rem; overflow-y: auto;">
+                    <div style="background: #f0f0f0; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                        <p style="margin: 0;">Hello! I'm your AI assistant. How can I help you with Family Bookkeeping today?</p>
+                                </div>
+                                    </div>
+                <div style="padding: 1rem; border-top: 1px solid #ddd; display: flex; gap: 0.5rem;">
+                    <input type="text" id="ai-chat-input" placeholder="Ask me anything..." style="flex: 1; padding: 0.75rem; border: 2px solid #ddd; border-radius: 20px; font-size: 0.9rem;">
+                    <button onclick="sendAIMessage()" style="background: var(--primary-color); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 20px; cursor: pointer;">Send</button>
+                                </div>
+            `;
+            
+            document.body.appendChild(chatWindow);
+            
+            // Focus input
+            setTimeout(() => {
+                document.getElementById('ai-chat-input').focus();
+            }, 100);
+        }
+
+        function closeAIChat() {
+            const chatWindow = document.getElementById('ai-chat-window');
+            if (chatWindow) {
+                chatWindow.style.animation = 'slideDown 0.3s ease';
+                setTimeout(() => chatWindow.remove(), 300);
+            }
+        }
+
+        function sendAIMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('ai-chat-messages');
+            
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.style.cssText = 'background: var(--primary-color); color: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; margin-left: 2rem;';
+            userMsg.innerHTML = `<p style="margin: 0;">${message}</p>`;
+            messagesDiv.appendChild(userMsg);
+            
+            input.value = '';
+            
+            // AI Response (simulated - can be enhanced with actual AI API)
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.style.cssText = 'background: #f0f0f0; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;';
+                aiMsg.innerHTML = `<p style="margin: 0;">${getAIResponse(message)}</p>`;
+                messagesDiv.appendChild(aiMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+        }
+
+        function getAIResponse(message) {
+            const lowerMsg = message.toLowerCase();
+            
+            if (lowerMsg.includes('expense') || lowerMsg.includes('track')) {
+                return 'You can track expenses by tapping the "Add Expense" button. Expenses are automatically categorized and can be filtered by date, category, or family member.';
+            } else if (lowerMsg.includes('income')) {
+                return 'Income can be added from the dashboard. Supported sources include Salary, Business, Investment, Rental, and Freelance. All income is tracked and included in your net income calculation.';
+            } else if (lowerMsg.includes('deduction') || lowerMsg.includes('tax')) {
+                return 'Tax deductions can be tracked for Medical, Charitable, Education, Business, Home Office, and Tax Preparation categories. These are automatically included in your tax reports.';
+            } else if (lowerMsg.includes('depreciation')) {
+                return 'Depreciation is calculated using IRS-compliant methods: MACRS, Straight-Line, Section 179, and Bonus Depreciation. The app automatically calculates current year and accumulated depreciation.';
+            } else if (lowerMsg.includes('family') || lowerMsg.includes('member')) {
+                return 'Free tier includes 4 kids + 1 spouse. You can add family members from the Family Management section. Additional members are available with subscription ($2.99/month per member).';
+            } else if (lowerMsg.includes('sync') || lowerMsg.includes('cloud')) {
+                return 'Family Bookkeeping uses hybrid storage - local-first with optional Django backend sync. All data is encrypted and private. Works offline and syncs when online.';
+            } else if (lowerMsg.includes('help') || lowerMsg.includes('how')) {
+                return 'I can help you with: expense tracking, income management, tax deductions, depreciation calculations, family member management, and data synchronization. What would you like to know?';
+            } else {
+                return 'I understand you\'re asking about: "' + message + '". For specific help, try asking about expenses, income, deductions, depreciation, family members, or sync. How can I assist you further?';
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--primary-color);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 50px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Smooth Scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                e.preventDefault();
+            e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({
@@ -689,38 +895,58 @@
             });
         });
 
-        // Header background on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('.header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
+        // Enter key for AI chat
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.getElementById('ai-chat-input') === document.activeElement) {
+                sendAIMessage();
             }
         });
 
-        // Animate elements on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
                 }
-            });
-        }, observerOptions);
-
-        // Observe all feature cards
-        document.querySelectorAll('.feature-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
-        });
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    transform: translateY(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideDown {
+                from {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateY(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>

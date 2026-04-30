@@ -161,6 +161,11 @@ python -m http.server 8080
 4. Collect static files
 5. Deploy with Gunicorn + Nginx
 
+## Privacy Policy
+
+- **Privacy Policy URL (App Store / Play Console)**: `https://zub165.github.io/book-keeping/`
+- **Privacy policy page**: `https://zub165.github.io/book-keeping/privacy.html`
+
 ## Environment Variables
 
 Create `.env` files for different environments:
