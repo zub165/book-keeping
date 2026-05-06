@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FamilyBookkeeping — Support</title>
+  <meta name="description" content="Support, benefits, and contact for the FamilyBookkeeping mobile app." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #1a1f1a;
+      --muted: #4a5a4a;
+      --accent: #2e7d32;
+      --border: #e0ebe0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121612;
+        --card: #1c221c;
+        --text: #eef5ee;
+        --muted: #a8b5a8;
+        --border: #2a352a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+    .navtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      margin: 1rem 0 1.25rem;
+      padding: 0;
+      list-style: none;
+    }
+    .navtabs a {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .navtabs a:hover {
+      border-color: var(--accent);
+    }
+    h1 {
+      font-size: 1.65rem;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    p { margin: 0 0 0.75rem; }
+    ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .lead {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FamilyBookkeeping — Support</h1>
+      <p class="muted">Official help for the FamilyBookkeeping mobile app (iOS &amp; Android).</p>
+      <nav aria-label="Page sections">
+        <ul class="navtabs">
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#topics">Help topics</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./privacy.html#delete-your-data">Delete data</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="card" id="benefits">
+      <h2>Benefits — why use FamilyBookkeeping?</h2>
+      <p class="lead">
+        FamilyBookkeeping keeps your household’s money trail organized in one place: spending, mileage, hours, and family roles—so adults can coordinate without losing receipts or notes.
+      </p>
+      <ul>
+        <li><strong>Expense tracking:</strong> Log amounts, descriptions, dates, and categories so you know where money goes—not just once a month, but ongoing.</li>
+        <li><strong>Miles &amp; hours:</strong> Track mileage and hours in parallel with expenses when you’re reimbursing family work or estimating taxes.</li>
+        <li><strong>Family-aware:</strong> See activity by household member or role—useful when more than one person adds entries.</li>
+        <li><strong>Charts &amp; summaries:</strong> Visualize totals and categories to compare patterns quickly (when available on your platform version).</li>
+        <li><strong>Works offline-first:</strong> Core data can stay on your device for privacy and unreliable networks.</li>
+        <li><strong>Optional hybrid sync:</strong> Turn on syncing with your Django API when you want backup or multi-device access—controlled in Settings.</li>
+        <li><strong>Export / import:</strong> Practical paths for spreadsheets and portability (features vary by app version).</li>
+      </ul>
+      <p class="muted">
+        Subscription features (where offered) unlock higher limits and premium tools inside the App Store / Google Play purchase flow managed by Apple and Google.
+      </p>
+    </section>
+
+    <section class="card" id="topics">
+      <h2>Common help topics</h2>
+      <ul>
+        <li><strong>Getting started:</strong> Sign in, select your household member profile, explore Expenses / Miles / Hours, then add entries from each tab inside the main app navigation.</li>
+        <li><strong>Logout / clearing session:</strong> Use the logout control in Settings if you share a device.</li>
+        <li><strong>No network:</strong> The app continues to operate with local entries; reconnect to sync later if hybrid is enabled.</li>
+        <li><strong>Hybrid / backend checks:</strong> Open <strong>Settings</strong>, confirm the backend URL when enabled, and use the connectivity or backend-tools areas if included in your build.</li>
+        <li><strong>Subscriptions:</strong> Manage or cancel in your Apple App Store / Google Play account—you do not need to mail us cancellation forms for IAP.</li>
+        <li><strong>Deleting your data:</strong> See our <a href="./privacy.html#delete-your-data">Privacy Policy → Deleting your data</a>.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Contact us</h2>
+      <p>
+        For questions about FamilyBookkeeping, email:
+        <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
+      </p>
+      <p class="muted">
+        Open-source companion site repository:
+        <a href="https://github.com/zub165/family-bookkeeping-react" rel="noopener noreferrer">github.com/zub165/family-bookkeeping-react</a>
+      </p>
+    </section>
+
+    <footer>
+      <p>© <span id="y"></span> FamilyBookkeeping · <a href="./privacy.html">Privacy Policy</a></p>
+    </footer>
+  </main>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

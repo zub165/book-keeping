@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FamilyBookkeeping — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy and data deletion for the FamilyBookkeeping app." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #1a1f1a;
+      --muted: #4a5a4a;
+      --accent: #2e7d32;
+      --border: #e0ebe0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121612;
+        --card: #1c221c;
+        --text: #eef5ee;
+        --muted: #a8b5a8;
+        --border: #2a352a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+    h1 {
+      font-size: 1.65rem;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin: 1.35rem 0 0.65rem;
+    }
+    h2:first-of-type { margin-top: 0; }
+    #delete-your-data {
+      scroll-margin-top: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .navtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      margin: 1rem 0 1.25rem;
+      padding: 0;
+      list-style: none;
+    }
+    .navtabs a {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    p { margin: 0 0 0.75rem; }
+    ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .delete-banner {
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+    }
+    .row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .input {
+      flex: 1 1 16rem;
+      min-width: 14rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.45rem;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FamilyBookkeeping — Privacy Policy</h1>
+      <p class="muted">Last updated: <span id="updated"></span></p>
+      <nav aria-label="Privacy sections">
+        <ul class="navtabs">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data">Data practices</a></li>
+          <li><a href="#delete-your-data">Delete data</a></li>
+          <li><a href="#contact-privacy">Contact</a></li>
+          <li><a href="./support.html">Support</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <article class="card" id="overview">
+      <h2 id="overview-h">Overview</h2>
+      <p>
+        FamilyBookkeeping (“the App”) helps households organize expenses, miles, hours, and family bookkeeping workflows on mobile devices (iOS and Android).
+        This Privacy Policy describes what categories of information may be processed, how optional sync works, how you may remove data or your account linkage, and how to reach us.
+      </p>
+    </article>
+
+    <article class="card" id="data">
+      <h2>Information category examples</h2>
+      <p>You may voluntarily provide or generate information such as:</p>
+      <ul>
+        <li><strong>Account / contact identifiers:</strong> such as email or display name fields used during sign-up or invite flows when those features exist in your build.</li>
+        <li><strong>Financial &amp; activity content:</strong> amounts, merchants or descriptions, categories, timestamps, mileage, hours, household member labels—the core bookkeeping inputs you tap or type into the App.</li>
+        <li><strong>Imported files:</strong> if you voluntarily import spreadsheets or backups as supported by your app version.</li>
+      </ul>
+
+      <h2>Local storage</h2>
+      <p>
+        The App is built to prioritize on-device persistence (SQLite and related storage paths) so that day-to-day use can continue without constant cloud uploads.
+      </p>
+
+      <h2>Optional backend / hybrid synchronization</h2>
+      <p>
+        If you enable hybrid mode and provide a reachable backend controlled by your family or administrator, bookkeeping rows you choose to synchronize may leave your device encrypted in transit depending on HTTPS configuration.
+        Servers are responsible for restricting access according to their own rules—you should coordinate account lifecycle with whoever operates that backend.
+      </p>
+
+      <h2>In-app subscriptions</h2>
+      <p>
+        Paid plans are billed through Apple’s App Store and/or Google Play. We never receive complete card PANs from Apple or Google—IAP billing is handled solely by Apple or Google pursuant to those platforms’ Payment / privacy terms applicable to purchases.
+      </p>
+
+      <h2>Third-party tooling</h2>
+      <p>
+        We intentionally avoid cramming intrusive marketing SDKs into the bookkeeping experience beyond what Flutter and common maintenance libraries imply; if telemetry or crashes are wired in future releases we will revise this disclosure to list them clearly.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The App is geared toward supervising adults assembling family finances. Persons under thirteen should obtain verifiable parental permission before sustaining an account touching shared ledgers—and parents should supervise device use consistently with COPPA and local law.
+      </p>
+    </article>
+
+    <article class="card" id="delete-your-data">
+      <div class="delete-banner">
+        <h2>Deleting your data (local, account, subscriptions)</h2>
+        <p class="muted">
+          This section summarizes ways to erase or reduce data retained by FamilyBookkeeping. Exact UI labels may vary slightly between app versions—use the nearest equivalent feature.
+        </p>
+      </div>
+
+      <h3 style="margin:0 0 0.6rem;font-size:1rem;">1. Delete entries inside the App</h3>
+      <p>
+        You can remove individual expenses, mileage, hours, or family member records when the product surface exposes delete gestures (for example swipe-to-delete on a list row, edit screen delete, or trash icon). That action updates the on-device database immediately when local mode is active and may enqueue a delete for remote rows if hybrid synchronization is enabled and online.
+      </p>
+
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">2. Remove the App from your phone (local wipe)</h3>
+      <p>
+        Uninstalling FamilyBookkeeping from your handset generally erases sandboxed databases that only the App could read—follow iOS Settings → iPhone Storage or Android Settings → Apps to uninstall. If you reinstall later, previously removed local databases are not automatically recovered unless you restore an encrypted backup you control.
+      </p>
+
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">3. Revoke hybrid / backend-linked copies</h3>
+      <p>
+        For data that was copied to your own Django (or compatible) backend, deleting or anonymizing rows there may require acting through that server’s admin tools or asking the administrator to remove your user profile chain. Email
+        <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
+        when you need guidance coordinating account removal with the maintainer of your deployment.
+      </p>
+
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">4. Cancel subscriptions (store-side)</h3>
+      <p>
+        Premium plans purchased through Apple or Google must be cancelled or changed through the App Store / Play subscription center because only those platforms can terminate billing relationships for mobile IAP. We cannot cancel Apple or Google charges on your behalf from this static site.
+      </p>
+
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">5. Formal erasure request</h3>
+      <p>
+        To request help deleting remaining personal data we may still hold in email support boxes or beta lists, contact
+        <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
+        with the subject “Data deletion request,” the email you used in the App, and approximate timeframe of account activity. We respond as quickly as practicable and may need to verify ownership before removing records.
+      </p>
+
+      <h3 style="margin:0.9rem 0 0.6rem;font-size:1rem;">Delete data request (email form)</h3>
+      <p class="muted" style="margin-bottom:0.6rem;">
+        Enter your email and tap “Send request” to open your email app with a pre-filled message.
+      </p>
+      <div class="row">
+        <input id="deleteEmail" class="input" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" aria-label="Email for deletion request" />
+        <button id="sendDeleteRequest" class="btn" type="button">Send request</button>
+        <button id="copyDeleteEmail" class="btn secondary" type="button">Copy support email</button>
+      </div>
+      <div class="note">
+        Support email: <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
+      </div>
+    </article>
+
+    <article class="card" id="contact-privacy">
+      <h2>Privacy contact</h2>
+      <p>
+        Questions about this policy or your data:
+        <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
+      </p>
+      <p class="muted">We may update this document; the “Last updated” date above reflects the latest revision.</p>
+    </article>
+
+    <p><a href="./support.html">← Support &amp; benefits</a></p>
+
+    <footer>
+      <p>© <span id="y"></span> FamilyBookkeeping.</p>
+    </footer>
+  </main>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('updated').textContent = new Date().toISOString().slice(0, 10);
+
+    const SUPPORT_EMAIL = 'zub165@yahoo.com';
+    const sendBtn = document.getElementById('sendDeleteRequest');
+    const copyBtn = document.getElementById('copyDeleteEmail');
+    const emailInput = document.getElementById('deleteEmail');
+
+    function buildDeleteMailto(userEmail) {
+      const subject = 'Data deletion request';
+      const bodyLines = [
+        'Hello FamilyBookkeeping support,',
+        '',
+        'Please delete my data associated with this email:',
+        userEmail || '(enter your email above)',
+        '',
+        'Approximate timeframe of activity:',
+        '(e.g., 2026-05)',
+        '',
+        'Thank you.'
+      ];
+      const body = bodyLines.join('\n');
+      return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    sendBtn?.addEventListener('click', () => {
+      const userEmail = (emailInput?.value || '').trim();
+      window.location.href = buildDeleteMailto(userEmail);
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(SUPPORT_EMAIL);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => (copyBtn.textContent = 'Copy support email'), 1400);
+      } catch (_) {
+        // Fallback: open mail client if clipboard blocked
+        window.location.href = `mailto:${SUPPORT_EMAIL}`;
+      }
+    });
+  </script>
+</body>
+</html>

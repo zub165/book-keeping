@@ -82,3 +82,9 @@ temp/
 
 # React project (separate repository)
 family-bookkeeping-react/
+
+# Allow the static GitHub Pages site bundled under Flutter.
+!family_bookkeeping_flutter/external/family-bookkeeping-react/
+!family_bookkeeping_flutter/external/family-bookkeeping-react/public/
+!family_bookkeeping_flutter/external/family-bookkeeping-react/public/privacy.html
+!family_bookkeeping_flutter/external/family-bookkeeping-react/public/support.html
