@@ -208,19 +208,30 @@
         Uninstalling FamilyBookkeeping from your handset generally erases sandboxed databases that only the App could read—follow iOS Settings → iPhone Storage or Android Settings → Apps to uninstall. If you reinstall later, previously removed local databases are not automatically recovered unless you restore an encrypted backup you control.
       </p>
 
-      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">3. Revoke hybrid / backend-linked copies</h3>
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">3. Delete your account (in-app)</h3>
+      <p>
+        If your build supports account creation, you can permanently delete your account from within the App:
+        <strong>Settings → Account → Delete account</strong>.
+        You will be asked to confirm before deletion is completed.
+      </p>
+      <p class="muted" style="margin-top:-0.35rem;">
+        Account deletion removes your local account and clears local data stored on the device (such as expenses, miles, hours, and family member records).
+        If hybrid sync was enabled, you may also need to delete server-side copies as described below.
+      </p>
+
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">4. Revoke hybrid / backend-linked copies</h3>
       <p>
         For data that was copied to your own Django (or compatible) backend, deleting or anonymizing rows there may require acting through that server’s admin tools or asking the administrator to remove your user profile chain. Email
         <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
         when you need guidance coordinating account removal with the maintainer of your deployment.
       </p>
 
-      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">4. Cancel subscriptions (store-side)</h3>
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">5. Cancel subscriptions (store-side)</h3>
       <p>
         Premium plans purchased through Apple or Google must be cancelled or changed through the App Store / Play subscription center because only those platforms can terminate billing relationships for mobile IAP. We cannot cancel Apple or Google charges on your behalf from this static site.
       </p>
 
-      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">5. Formal erasure request</h3>
+      <h3 style="margin:0.75rem 0 0.6rem;font-size:1rem;">6. Formal erasure request</h3>
       <p>
         To request help deleting remaining personal data we may still hold in email support boxes or beta lists, contact
         <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a>
