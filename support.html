@@ -1,19 +1,147 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support · Family Bookkeeping</title>
+  <title>Family Bookkeeping — Support</title>
+  <meta name="description" content="Support, benefits, and contact for the Family Bookkeeping mobile app." />
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.55; color: #111827; max-width: 820px; margin: 0 auto; padding: 24px 16px; }
-    h1 { color: #0f766e; }
-    a { color: #0f766e; }
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #1a1f1a;
+      --muted: #4a5a4a;
+      --accent: #2e7d32;
+      --border: #e0ebe0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121612;
+        --card: #1c221c;
+        --text: #eef5ee;
+        --muted: #a8b5a8;
+        --border: #2a352a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+    .navtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      margin: 1rem 0 1.25rem;
+      padding: 0;
+      list-style: none;
+    }
+    .navtabs a {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .navtabs a:hover { border-color: var(--accent); }
+    h1 { font-size: 1.65rem; margin: 0 0 0.35rem; color: var(--accent); }
+    h2 { font-size: 1.15rem; margin: 0 0 0.75rem; color: var(--text); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    p { margin: 0 0 0.75rem; }
+    ul, ol { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.45rem; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .lead { font-size: 1.05rem; margin-bottom: 1rem; }
+    footer { margin-top: 2rem; font-size: 0.9rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <h1>Support</h1>
-  <p><strong>Family Bookkeeping</strong></p>
-  <p>Email: <a href="mailto:info@innovatorsgeneration.com">info@innovatorsgeneration.com</a></p>
-  <p><a href="index.html">← Home</a> · <a href="privacy.html">Privacy</a> · <a href="delete.html">Delete account</a></p>
+  <main>
+    <header>
+      <h1>Family Bookkeeping — Support</h1>
+      <p class="muted">Official help for the Family Bookkeeping mobile app (iOS &amp; Android).</p>
+      <nav aria-label="Page sections">
+        <ul class="navtabs">
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#topics">Help topics</a></li>
+          <li><a href="#delete">Delete account</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./delete.html">Delete account &amp; data</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="card" id="benefits">
+      <h2>Benefits</h2>
+      <p class="lead">
+        Track household expenses, mileage, and hours with family-aware roles—offline-first, with optional cloud sync.
+      </p>
+      <ul>
+        <li><strong>Expense tracking</strong> with categories and dates</li>
+        <li><strong>Miles &amp; hours</strong> alongside expenses</li>
+        <li><strong>Family members</strong> and role-based views</li>
+        <li><strong>Charts &amp; export</strong> when available in your build</li>
+        <li><strong>Subscriptions</strong> managed through Apple App Store / Google Play</li>
+      </ul>
+    </section>
+
+    <section class="card" id="topics">
+      <h2>Common help topics</h2>
+      <ul>
+        <li><strong>Getting started:</strong> Sign in or create an account, pick a family member, add entries from Expenses / Miles / Hours.</li>
+        <li><strong>Settings:</strong> Subscriptions, hybrid sync, privacy &amp; support links, and account deletion.</li>
+        <li><strong>Subscriptions:</strong> Cancel in your App Store or Play account settings.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="delete">
+      <h2>Delete account &amp; data (in the app)</h2>
+      <p>All users can delete their account from inside the app:</p>
+      <ol>
+        <li>Open <strong>Family Bookkeeping</strong></li>
+        <li><strong>Settings</strong> → <strong>Account</strong> → <strong>Delete account</strong></li>
+        <li>Type <strong>DELETE</strong> to confirm</li>
+      </ol>
+      <p>
+        The same links are on the login screen under <strong>Legal &amp; support</strong>.
+        For more detail see <a href="./delete.html">delete account &amp; data</a> or our
+        <a href="./privacy.html#delete-your-data">privacy policy</a>.
+      </p>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Contact us</h2>
+      <p>Email: <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a></p>
+    </section>
+
+    <footer>
+      <p>© <span id="y"></span> Family Bookkeeping ·
+        <a href="./privacy.html">Privacy Policy</a> ·
+        <a href="./delete.html">Delete account</a>
+      </p>
+    </footer>
+  </main>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
