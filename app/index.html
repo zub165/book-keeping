@@ -19,8 +19,18 @@
   <script>
   (function () {
     var KEY = 'family_bookkeeping_web_paid_v1';
-    try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
-    location.replace('/book-keeping/pay.html');
+    var MAX_DEMO_USES = 3;
+    try {
+      if (localStorage.getItem(KEY) === '1') {
+        localStorage.setItem('flutter.web_paid', 'true');
+        return;
+      }
+      localStorage.removeItem('flutter.web_paid');
+      // Unpaid browsers may only try the shared demo account (limit mirrored in DemoAccess).
+      var uses = parseInt(localStorage.getItem('flutter.demo_login_uses') || '0', 10) || 0;
+      if (uses < MAX_DEMO_USES) return;
+    } catch (e) {}
+    location.replace('/book-keeping/pay.html?demo=used');
   })();
   </script>
 
@@ -36,11 +46,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Family Bookkeeping">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=1.3.35">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=1.3.36">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1.3.35"/>
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=1.3.35"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1.3.36"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=1.3.36"/>
 
   <title>Family Bookkeeping</title>
   <link rel="manifest" href="manifest.json">

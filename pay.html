@@ -31,6 +31,8 @@
     .msg.ok { color: var(--primary); }
     footer { text-align: center; color: var(--muted); font-size: .9rem; }
     a { color: var(--primary); }
+    .notice { border-color: #f0b429; }
+    .card p { color: var(--muted); line-height: 1.5; }
     footer a { margin: 0 6px; }
   </style>
 </head>
@@ -38,6 +40,17 @@
   <div class="wrap">
     <h1>Family Bookkeeping Web</h1>
     <p class="sub">Unlock the full web app to track expenses, miles, hours and income for your whole family from any browser.</p>
+
+    <div class="card notice" id="demoUsedCard" hidden>
+      <h2>Your free demo is used up</h2>
+      <p>You have used the shared demo account <span id="demoMax"></span> times in this browser. Unlock the web app below, then create your own account — your data stays private to your family.</p>
+    </div>
+
+    <div class="card" id="demoTryCard" hidden>
+      <h2>Not sure yet? Try the demo</h2>
+      <p>Sign in with username <strong>demo</strong> and password <strong>Demo123!</strong>. <span id="demoLeft"></span></p>
+      <a class="btn btn-main" id="demoLink">Try the demo</a>
+    </div>
 
     <div class="card">
       <h2>1. Pay with PayPal</h2>
@@ -94,6 +107,19 @@
     $('contactLink').textContent = cfg.contactEmail;
     $('contactLink').href = 'mailto:' + cfg.contactEmail + '?subject=' + encodeURIComponent(cfg.appName + ' web access');
     $('year').textContent = new Date().getFullYear();
+
+    var maxDemo = cfg.maxDemoUses || 3;
+    var demoUses = 0;
+    try { demoUses = parseInt(localStorage.getItem('flutter.demo_login_uses') || '0', 10) || 0; } catch (e) {}
+    if (demoUses >= maxDemo || /[?&]demo=used/.test(location.search)) {
+      $('demoMax').textContent = maxDemo;
+      $('demoUsedCard').hidden = false;
+    } else {
+      var left = maxDemo - demoUses;
+      $('demoLeft').textContent = left + ' of ' + maxDemo + ' free demo sessions left in this browser.';
+      $('demoLink').href = cfg.appPath;
+      $('demoTryCard').hidden = false;
+    }
 
     $('codeForm').addEventListener('submit', function (e) {
       e.preventDefault();

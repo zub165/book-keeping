@@ -6,6 +6,8 @@ window.PAYPAL_CONFIG = {
   unlockCodes: ['FBK-WEB-7Q4M-2026', 'FBK-WEB-K9P2-FAMILY'],
   storageKey: 'family_bookkeeping_web_paid_v1',
   appPath: '/book-keeping/app/',
+  // Free demo sessions per browser before payment (keep in sync with DemoAccess.maxUses).
+  maxDemoUses: 3,
   contactEmail: 'zub165@yahoo.com',
   adminLoginUrl: 'https://api.mywaitime.com/family-api/auth/login/',
   adminEmails: ['zub165@yahoo.com'],
