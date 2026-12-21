@@ -18,6 +18,9 @@
 
   <script>
   (function () {
+    // Same build serves https://familybookkeeping.store/app/ and the GitHub Pages mirror at /book-keeping/app/.
+    var PREFIX = location.pathname.indexOf('/book-keeping/') === 0 ? '/book-keeping' : '';
+    document.querySelector('base').setAttribute('href', PREFIX + '/app/');
     var KEY = 'family_bookkeeping_web_paid_v1';
     var MAX_DEMO_USES = 3;
     try {
@@ -30,7 +33,7 @@
       var uses = parseInt(localStorage.getItem('flutter.demo_login_uses') || '0', 10) || 0;
       if (uses < MAX_DEMO_USES) return;
     } catch (e) {}
-    location.replace('/book-keeping/pay.html?demo=used');
+    location.replace(PREFIX + '/pay.html?demo=used');
   })();
   </script>
 
@@ -46,11 +49,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Family Bookkeeping">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=1.3.38">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=1.3.39">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1.3.38"/>
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=1.3.38"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1.3.39"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=1.3.39"/>
 
   <title>Family Bookkeeping</title>
   <link rel="manifest" href="manifest.json">
