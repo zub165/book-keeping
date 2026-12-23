@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import FamilyMember, Expense, Mile, Hour
+from .models import FamilyMember, Expense, Mile, Hour, WebUnlockCode
 
 
 @admin.register(FamilyMember)
@@ -28,3 +28,9 @@ class HourAdmin(admin.ModelAdmin):
     list_display = ['description', 'hours', 'family_member', 'created_at']
     list_filter = ['created_at', 'family_member__relation']
     search_fields = ['description', 'family_member__name']
+
+@admin.register(WebUnlockCode)
+class WebUnlockCodeAdmin(admin.ModelAdmin):
+    list_display = ['app_key', 'email', 'code', 'status', 'paypal_txn_id', 'amount', 'currency', 'created_at']
+    list_filter = ['app_key', 'status', 'currency', 'created_at']
+    search_fields = ['email', 'code', 'paypal_txn_id']

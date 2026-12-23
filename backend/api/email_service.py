@@ -44,6 +44,49 @@ class EmailService:
             return False, str(e)
     
     @staticmethod
+    def send_password_reset_email(recipient_email, recipient_name, reset_code):
+        """Send a 6-digit password reset code for mobile app recovery."""
+        try:
+            subject = 'Family Bookkeeping — Password reset code'
+            html_content = f"""
+            <html>
+            <body>
+                <h2>Reset your password</h2>
+                <p>Dear {recipient_name},</p>
+                <p>Use this code in the Family Bookkeeping app to set a new password:</p>
+                <p style="font-size: 28px; font-weight: bold; letter-spacing: 4px;">{reset_code}</p>
+                <p>This code expires in 15 minutes. If you did not request a reset, you can ignore this email.</p>
+                <p>Best regards,<br>Family Bookkeeping</p>
+            </body>
+            </html>
+            """
+            text_content = f"""
+            Reset your password
+
+            Dear {recipient_name},
+
+            Your Family Bookkeeping reset code is: {reset_code}
+
+            This code expires in 15 minutes. If you did not request a reset, ignore this email.
+
+            Best regards,
+            Family Bookkeeping
+            """
+            msg = EmailMultiAlternatives(
+                subject=subject,
+                body=text_content,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[recipient_email],
+            )
+            msg.attach_alternative(html_content, 'text/html')
+            msg.send()
+            logger.info(f'Password reset email sent to {recipient_email}')
+            return True, 'Password reset email sent successfully'
+        except Exception as e:
+            logger.error(f'Failed to send password reset email to {recipient_email}: {str(e)}')
+            return False, str(e)
+
+    @staticmethod
     def send_welcome_email(recipient_email, recipient_name):
         """
         Send welcome email to new family member
@@ -92,6 +135,47 @@ class EmailService:
             logger.error(f"Failed to send welcome email to {recipient_email}: {str(e)}")
             return False, str(e)
     
+    @staticmethod
+    def send_web_unlock_code(recipient_email, unlock_code, app_name='Family Bookkeeping', app_url='https://familybookkeeping.store/app/'):
+        """Send a web unlock code after a verified payment."""
+        try:
+            subject = f'{app_name} - Your web unlock code'
+            html_content = f"""
+            <html>
+            <body style="font-family: Arial, sans-serif; line-height: 1.5; color: #1b2a1c;">
+                <h2 style="color:#2E7D32;">Payment received - your unlock code</h2>
+                <p>Thanks for supporting {app_name}.</p>
+                <p>Your web unlock code is:</p>
+                <p style="font-size: 28px; font-weight: bold; letter-spacing: 3px; color:#2E7D32;">{unlock_code}</p>
+                <p>Enter this code on the pay page to unlock the web app in your browser, then create your own account.</p>
+                <p><a href="{app_url}">Open {app_name}</a></p>
+                <p style="color:#5b6b5c;font-size:13px;">If you did not make this purchase, reply to this email.</p>
+                <p>- {app_name}</p>
+            </body>
+            </html>
+            """
+            text_content = (
+                f"Payment received - your {app_name} web unlock code\n\n"
+                f"Thanks for supporting {app_name}.\n\n"
+                f"Your web unlock code is: {unlock_code}\n\n"
+                "Enter this code on the pay page to unlock the web app in your browser, then create your own account.\n"
+                f"Open: {app_url}\n\n"
+                "If you did not make this purchase, reply to this email.\n"
+            )
+            msg = EmailMultiAlternatives(
+                subject=subject,
+                body=text_content,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[recipient_email],
+            )
+            msg.attach_alternative(html_content, 'text/html')
+            msg.send()
+            logger.info(f'Web unlock code email sent to {recipient_email}')
+            return True, 'Unlock code email sent'
+        except Exception as e:
+            logger.error(f'Failed to send unlock code email to {recipient_email}: {str(e)}')
+            return False, str(e)
+
     @staticmethod
     def send_monthly_summary(recipient_email, recipient_name, family_member_name, summary_data):
         """

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="theme-color" content="#2E7D32">
+  <title>Family Bookkeeping — Web Access</title>
+  <link rel="icon" type="image/png" href="app/favicon.png">
+  <script src="paypal-config.js"></script>
+  <style>
+    :root { --primary: #2E7D32; --secondary: #66BB6A; --bg: #f4f8f4; --card: #fff; --text: #1b2a1c; --muted: #5b6b5c; --border: #dbe7dc; --error: #c62828; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f1a10; --card: #172618; --text: #e8f3e8; --muted: #a3b8a4; --border: #2a3f2b; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { font-size: 1.9rem; margin: 0 0 6px; background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin: 4px 0 14px; }
+    .btn { display: inline-block; width: 100%; text-align: center; padding: 13px 16px; border-radius: 10px; border: 0; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-pay { background: #0070ba; color: #fff; }
+    .btn-main { background: var(--primary); color: #fff; }
+    input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1rem; margin-bottom: 10px; }
+    ol { padding-left: 20px; color: var(--muted); line-height: 1.6; }
+    .msg { min-height: 1.2em; margin: 6px 0 0; font-size: .95rem; }
+    .msg.err { color: var(--error); }
+    .msg.ok { color: var(--primary); }
+    footer { text-align: center; color: var(--muted); font-size: .9rem; }
+    a { color: var(--primary); }
+    .notice { border-color: #f0b429; }
+    .card p { color: var(--muted); line-height: 1.5; }
+    footer a { margin: 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Family Bookkeeping Web</h1>
+    <p class="sub">Unlock the full web app to track expenses, miles, hours and income for your whole family from any browser.</p>
+
+    <div class="card notice" id="demoUsedCard" hidden>
+      <h2>Your free demo is used up</h2>
+      <p>You have used the shared demo account <span id="demoMax"></span> times in this browser. Unlock the web app below, then create your own account — your data stays private to your family.</p>
+    </div>
+
+    <div class="card" id="demoTryCard" hidden>
+      <h2>Not sure yet? Try the demo</h2>
+      <p>Sign in with username <strong>demo</strong> and password <strong>Demo123!</strong>. <span id="demoLeft"></span></p>
+      <a class="btn btn-main" id="demoLink">Try the demo</a>
+    </div>
+
+    <div class="card">
+      <h2>1. Pay with PayPal</h2>
+      <div class="price" id="price"></div>
+      <form id="paypalForm" action="" method="post" target="_top">
+        <input type="hidden" name="cmd" id="ppCmd" value="_xclick-subscriptions">
+        <input type="hidden" name="business" id="ppBusiness">
+        <input type="hidden" name="item_name" id="ppItemName">
+        <input type="hidden" name="item_number" id="ppItemNumber">
+        <input type="hidden" name="custom" id="ppCustom">
+        <!-- subscription pricing -->
+        <input type="hidden" name="a3" id="ppAmount">
+        <input type="hidden" name="p3" value="1">
+        <input type="hidden" name="t3" value="M">
+        <input type="hidden" name="src" value="1">
+        <input type="hidden" name="sra" value="1">
+        <input type="hidden" name="currency_code" id="ppCurrency">
+        <input type="hidden" name="no_shipping" value="1">
+        <input type="hidden" name="no_note" value="1">
+        <input type="hidden" name="return" id="ppReturn">
+        <input type="hidden" name="cancel_return" id="ppCancel">
+        <input type="hidden" name="notify_url" id="ppNotify">
+        <button class="btn btn-pay" type="submit" id="paypalBtn">Subscribe with PayPal</button>
+      </form>
+      <p class="sub" id="billingNote" style="margin:10px 0 0;"></p>
+      <ol>
+        <li>Subscribe with the PayPal button above (use the email address where you want the unlock code).</li>
+        <li>After PayPal confirms payment, your unlock code is emailed automatically to your PayPal email.</li>
+        <li>Enter the code below — access is saved in this browser for the active billing period.</li>
+        <li>Each renewal payment automatically emails a new code. If you don't get it, contact <a id="contactLink"></a> with your PayPal receipt.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2. Enter unlock code</h2>
+      <form id="codeForm">
+        <input id="code" placeholder="Unlock code" autocomplete="off" required>
+        <button class="btn btn-main" type="submit" id="codeBtn">Unlock web app</button>
+        <p class="msg" id="codeMsg"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Admin sign-in</h2>
+      <form id="adminForm">
+        <input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username" required>
+        <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button class="btn btn-main" type="submit" id="adminBtn">Sign in as admin</button>
+        <p class="msg" id="adminMsg"></p>
+      </form>
+    </div>
+
+    <footer>
+      <a href="index.html">Home</a>·<a href="privacy.html">Privacy</a>·<a href="support.html">Support</a>·<a href="delete.html">Delete data</a>
+      <p>© <span id="year"></span> Innovators Generation</p>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    var cfg = window.PAYPAL_CONFIG;
+    var $ = function (id) { return document.getElementById(id); };
+
+    function unlock(validUntil) {
+      try {
+        localStorage.setItem(cfg.storageKey, '1');
+        localStorage.setItem('flutter.web_paid', 'true');
+        if (validUntil) localStorage.setItem('flutter.web_paid_until', validUntil);
+        else localStorage.removeItem('flutter.web_paid_until');
+      } catch (e) {}
+      location.href = cfg.appPath;
+    }
+    function show(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+    try { if (localStorage.getItem(cfg.storageKey) === '1') { location.replace(cfg.appPath); return; } } catch (e) {}
+
+    $('price').textContent = cfg.priceLabel;
+    $('contactLink').textContent = cfg.contactEmail;
+    $('contactLink').href = 'mailto:' + cfg.contactEmail + '?subject=' + encodeURIComponent(cfg.appName + ' web access');
+    $('year').textContent = new Date().getFullYear();
+
+    // Configure PayPal checkout form (monthly subscription + IPN notify_url).
+    var base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    $('paypalForm').action = cfg.paypalCheckoutUrl || 'https://www.paypal.com/cgi-bin/webscr';
+    $('ppBusiness').value = cfg.paypalBusiness || '';
+    $('ppItemName').value = cfg.appName + ' web access (monthly)';
+    $('ppItemNumber').value = cfg.appKey || '';
+    $('ppCustom').value = cfg.appKey || '';
+    $('ppAmount').value = cfg.amount || '';
+    $('ppCurrency').value = cfg.currency || 'USD';
+    $('ppReturn').value = base + 'pay.html?paid=1';
+    $('ppCancel').value = base + 'pay.html?cancelled=1';
+    $('ppNotify').value = (cfg.apiBaseUrl || '').replace(/\/$/, '') + '/web/paypal-ipn/';
+    $('billingNote').textContent = 'Billed monthly by PayPal. You can cancel the subscription anytime in your PayPal account.';
+
+    if (/[?&]paid=1/.test(location.search)) {
+      show($('codeMsg'), 'Payment received by PayPal. Your unlock code will be emailed to your PayPal email after confirmation. Enter it below when it arrives.', true);
+    }
+    if (/[?&]expired=1/.test(location.search)) {
+      show($('codeMsg'), 'Your web access expired. Renew your monthly subscription to get a new unlock code by email.', false);
+    }
+
+    var maxDemo = cfg.maxDemoUses || 3;
+    var demoUses = 0;
+    try { demoUses = parseInt(localStorage.getItem('flutter.demo_login_uses') || '0', 10) || 0; } catch (e) {}
+    if (demoUses >= maxDemo || /[?&]demo=used/.test(location.search)) {
+      $('demoMax').textContent = maxDemo;
+      $('demoUsedCard').hidden = false;
+    } else {
+      var left = maxDemo - demoUses;
+      $('demoLeft').textContent = left + ' of ' + maxDemo + ' free demo sessions left in this browser.';
+      $('demoLink').href = cfg.appPath;
+      $('demoTryCard').hidden = false;
+    }
+
+    $('codeForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var code = $('code').value.trim().toUpperCase();
+      var msg = $('codeMsg');
+      var btn = $('codeBtn');
+      // Legacy local fallback codes.
+      if ((cfg.unlockCodes || []).indexOf(code) !== -1) {
+        show(msg, 'Unlocked - opening the app...', true); unlock(); return;
+      }
+      btn.disabled = true;
+      show(msg, 'Checking code...', true);
+      fetch(cfg.verifyUnlockUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ app_key: cfg.appKey, code: code })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        var b = res.body || {};
+        var d = b.data || {};
+        if (res.ok && b.status === 'success') { show(msg, 'Unlocked - opening the app...', true); unlock(d.valid_until); }
+        else { show(msg, b.message || ('That unlock code is not valid. Check the code in your email or contact ' + cfg.contactEmail + '.')); }
+      }).catch(function () {
+        show(msg, 'Could not verify the code right now. Check your connection and try again.');
+      }).finally(function () { btn.disabled = false; });
+    });
+
+    $('adminForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = $('adminEmail').value.trim().toLowerCase();
+      var msg = $('adminMsg');
+      $('adminBtn').disabled = true;
+      show(msg, 'Signing in…', true);
+      fetch(cfg.adminLoginUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, password: $('adminPassword').value })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        var b = res.body || {};
+        var d = b.data || b;
+        var user = d.user || b.user || {};
+        var isAdmin = user.is_staff || user.is_superuser || cfg.adminEmails.indexOf(email) !== -1;
+        if (res.ok && b.status !== 'error' && isAdmin) { show(msg, 'Admin verified — opening the app…', true); unlock(); }
+        else if (res.ok && b.status !== 'error') { show(msg, 'This account is not an admin. Use an unlock code instead.'); }
+        else { show(msg, b.message || 'Wrong email or password.'); }
+      }).catch(function () {
+        show(msg, 'Could not reach the server. Check your internet connection and try again.');
+      }).finally(function () { $('adminBtn').disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>

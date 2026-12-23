@@ -16,24 +16,54 @@
   -->
   <base href="$FLUTTER_BASE_HREF">
 
+  <script>
+  (function () {
+    // Same build serves https://familybookkeeping.store/app/ and the GitHub Pages mirror at /book-keeping/app/.
+    var PREFIX = location.pathname.indexOf('/book-keeping/') === 0 ? '/book-keeping' : '';
+    document.querySelector('base').setAttribute('href', PREFIX + '/app/');
+    var KEY = 'family_bookkeeping_web_paid_v1';
+    var MAX_DEMO_USES = 3;
+    try {
+      if (localStorage.getItem(KEY) === '1') {
+        var until = localStorage.getItem('flutter.web_paid_until');
+        var expired = until && (Date.parse(until) || 0) < Date.now();
+        if (!expired) {
+          localStorage.setItem('flutter.web_paid', 'true');
+          return;
+        }
+        // Subscription expired: require renewal/unlock.
+        localStorage.removeItem('flutter.web_paid');
+        location.replace(PREFIX + '/pay.html?expired=1');
+        return;
+      }
+      localStorage.removeItem('flutter.web_paid');
+      // Unpaid browsers may only try the shared demo account (limit mirrored in DemoAccess).
+      var uses = parseInt(localStorage.getItem('flutter.demo_login_uses') || '0', 10) || 0;
+      if (uses < MAX_DEMO_USES) return;
+    } catch (e) {}
+    location.replace(PREFIX + '/pay.html?demo=used');
+  })();
+  </script>
+
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-  
+  <meta name="description" content="Family Bookkeeping — track expenses, miles, hours and income across your family.">
+  <meta name="theme-color" content="#2E7D32">
+
   <!-- Google Sign-In Configuration -->
   <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com">
-  <script src="https://apis.google.com/js/platform.js" async defer></script>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="family_bookkeeping_flutter">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Family Bookkeeping">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=1.3.39">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1.3.39"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=1.3.39"/>
 
-  <title>family_bookkeeping_flutter</title>
+  <title>Family Bookkeeping</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>

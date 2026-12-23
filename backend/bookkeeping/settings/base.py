@@ -127,13 +127,27 @@ try:
     SERVER_EMAIL = EMAIL_CONFIG['SERVER_EMAIL']
     EMAIL_TIMEOUT = EMAIL_CONFIG['EMAIL_TIMEOUT']
 except ImportError:
-    # Fallback configuration
-    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # For development
-    EMAIL_HOST = 'dedrelay.secureserver.net'
-    EMAIL_PORT = 25
-    EMAIL_USE_TLS = False
-    EMAIL_USE_SSL = False
-    EMAIL_HOST_USER = ''
-    EMAIL_HOST_PASSWORD = ''
-    DEFAULT_FROM_EMAIL = 'noreply@mywaitime.com'
-    SERVER_EMAIL = 'noreply@mywaitime.com'
+    EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+    EMAIL_HOST = os.environ.get('EMAIL_HOST', 'dedrelay.secureserver.net')
+    EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '25'))
+    EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'False').lower() == 'true'
+    EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'False').lower() == 'true'
+    EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+    EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+    DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@mywaitime.com')
+    SERVER_EMAIL = os.environ.get('SERVER_EMAIL', DEFAULT_FROM_EMAIL)
+
+# Shared web unlock / PayPal settings
+PAYPAL_IPN_VERIFY_URL = os.environ.get('PAYPAL_IPN_VERIFY_URL', 'https://ipnpb.paypal.com/cgi-bin/webscr')
+WEB_UNLOCK_ADMIN_SECRET = os.environ.get('WEB_UNLOCK_ADMIN_SECRET', '')
+WEB_UNLOCK_PAYPAL_RECEIVERS = [e.strip().lower() for e in os.environ.get('WEB_UNLOCK_PAYPAL_RECEIVERS', '').split(',') if e.strip()]
+WEB_UNLOCK_PAYPAL_BUSINESS = os.environ.get('WEB_UNLOCK_PAYPAL_BUSINESS', '')
+WEB_UNLOCK_CONTACT_EMAIL = os.environ.get('WEB_UNLOCK_CONTACT_EMAIL', '')
+_WEB_UNLOCK_APPS_JSON = os.environ.get('WEB_UNLOCK_APPS_JSON', '')
+if _WEB_UNLOCK_APPS_JSON:
+    import json as _json
+    try:
+        WEB_UNLOCK_APPS = _json.loads(_WEB_UNLOCK_APPS_JSON)
+    except Exception:
+        WEB_UNLOCK_APPS = {}
+

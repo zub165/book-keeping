@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app.name }} — Web access</title>
+  <style>
+    :root { --primary: #2E7D32; --secondary: #66BB6A; --bg: #f4f8f4; --card: #fff; --text: #1b2a1c; --muted: #5b6b5c; --border: #dbe7dc; --error: #c62828; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { font-size: 1.8rem; margin: 0 0 6px; color: var(--primary); }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin: 4px 0 14px; }
+    .btn { display: inline-block; width: 100%; text-align: center; padding: 13px 16px; border-radius: 10px; border: 0; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-pay { background: #0070ba; color: #fff; }
+    .btn-main { background: var(--primary); color: #fff; }
+    input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1rem; margin-bottom: 10px; }
+    ol { padding-left: 20px; color: var(--muted); line-height: 1.6; }
+    .msg { min-height: 1.2em; margin: 6px 0 0; font-size: .95rem; }
+    .msg.err { color: var(--error); }
+    .msg.ok { color: var(--primary); }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>{{ app.name }} Web</h1>
+    <p class="sub">Monthly subscription for full web access.</p>
+
+    <div class="card">
+      <h2>1. Subscribe with PayPal</h2>
+      <div class="price" id="price"></div>
+      <form id="paypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+        <input type="hidden" name="cmd" value="_xclick-subscriptions">
+        <input type="hidden" name="business" id="ppBusiness">
+        <input type="hidden" name="item_name" id="ppItemName">
+        <input type="hidden" name="item_number" id="ppItemNumber">
+        <input type="hidden" name="custom" id="ppCustom">
+        <input type="hidden" name="a3" id="ppAmount">
+        <input type="hidden" name="p3" value="1">
+        <input type="hidden" name="t3" value="M">
+        <input type="hidden" name="src" value="1">
+        <input type="hidden" name="sra" value="1">
+        <input type="hidden" name="currency_code" id="ppCurrency">
+        <input type="hidden" name="no_shipping" value="1">
+        <input type="hidden" name="no_note" value="1">
+        <input type="hidden" name="return" id="ppReturn">
+        <input type="hidden" name="cancel_return" id="ppCancel">
+        <input type="hidden" name="notify_url" id="ppNotify">
+        <button class="btn btn-pay" type="submit" id="paypalBtn">Subscribe with PayPal</button>
+      </form>
+      <ol>
+        <li>Subscribe with the email where you want your unlock code.</li>
+        <li>After PayPal confirms payment, your unlock code is emailed automatically.</li>
+        <li>Enter the code below to unlock this app in your browser for the active month.</li>
+        <li>PayPal bills monthly; each renewal emails a fresh code. Cancel anytime in PayPal.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2. Enter unlock code</h2>
+      <form id="codeForm">
+        <input id="code" placeholder="Unlock code" autocomplete="off" required>
+        <button class="btn btn-main" type="submit" id="codeBtn">Unlock web app</button>
+        <p class="msg" id="codeMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  {{ app|json_script:"appConfig" }}
+  <script>
+  (function () {
+    var cfg = JSON.parse(document.getElementById('appConfig').textContent);
+    var $ = function (id) { return document.getElementById(id); };
+    var base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    function show(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+    var label = cfg.currency === 'USD' ? '$' : (cfg.currency + ' ');
+    $('price').textContent = label + cfg.amount + ' per month';
+    $('ppBusiness').value = cfg.paypal_business || '';
+    $('ppItemName').value = cfg.name + ' web access (monthly)';
+    $('ppItemNumber').value = cfg.app_key || '';
+    $('ppCustom').value = cfg.app_key || '';
+    $('ppAmount').value = cfg.amount || '4.99';
+    $('ppCurrency').value = cfg.currency || 'USD';
+    $('ppReturn').value = base + 'pay.html?app=' + encodeURIComponent(cfg.app_key) + '&paid=1';
+    $('ppCancel').value = base + 'pay.html?app=' + encodeURIComponent(cfg.app_key) + '&cancelled=1';
+    $('ppNotify').value = base + 'paypal-ipn/';
+
+    if (/[?&]paid=1/.test(location.search)) {
+      show($('codeMsg'), 'Payment received by PayPal. Your unlock code will be emailed to your PayPal email shortly.', true);
+    }
+    if (/[?&]expired=1/.test(location.search)) {
+      show($('codeMsg'), 'Your access expired. Renew your monthly subscription to get a new unlock code by email.');
+    }
+    if (/[?&]demo=used/.test(location.search)) {
+      show($('codeMsg'), 'Your free demo sessions are used up. Subscribe to continue.');
+    }
+
+    $('codeForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var code = $('code').value.trim().toUpperCase();
+      var msg = $('codeMsg');
+      var btn = $('codeBtn');
+      btn.disabled = true;
+      show(msg, 'Checking code...', true);
+      fetch(base + 'unlock/verify/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ app_key: cfg.app_key, code: code })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, b: b }; });
+      }).then(function (res) {
+        var b = res.b || {};
+        var d = b.data || {};
+        if (res.ok && b.status === 'success') {
+          show(msg, 'Unlocked - opening ' + cfg.name + '...', true);
+          var target = cfg.app_url || '/';
+          var url = new URL(target, location.origin);
+          if (d.token) url.searchParams.set('fbk_unlock', d.token);
+          location.href = url.toString();
+        } else {
+          show(msg, b.message || ('Invalid unlock code. Contact ' + (cfg.contact_email || 'support') + ' if you paid and did not receive an email.'));
+          btn.disabled = false;
+        }
+      }).catch(function () {
+        show(msg, 'Could not verify the code right now. Try again.');
+        btn.disabled = false;
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

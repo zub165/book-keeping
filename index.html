@@ -9,10 +9,10 @@
     <meta property="og:title" content="Family Bookkeeping - AI-Powered Financial Management">
     <meta property="og:description" content="Central family bookkeeping system with AI insights. Track expenses, income, deductions, and depreciation.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://zub165.github.io/book-keeping/assets/family-bookkeeping-og.jpg">
+    <meta property="og:image" content="https://familybookkeeping.store/flyer.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <title>Family Bookkeeping - AI-Powered Central Family Financial Management</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="icon" type="image/png" href="favicon.png">
     <style>
         * {
             margin: 0;
@@ -505,7 +505,7 @@
                 <li><a href="#features">Features</a></li>
                 <li><a href="#ai">AI Features</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
-                <li><a href="delete-account.html">Delete Account</a></li>
+                <li><a href="delete.html">Delete Account</a></li>
             </ul>
                                     </div>
     </nav>
@@ -553,9 +553,9 @@
                 <div class="download-icon">🌐</div>
                 <h3>Web Application</h3>
                 <p>Access Family Bookkeeping from any browser - No download required</p>
-                <a href="https://zub165.github.io/family-bookkeeping-react/" target="_blank" class="btn btn-secondary">Open Web App</a>
+                <a href="pay.html" class="btn btn-secondary">Open Web App</a>
                 <div class="copy-link-container">
-                    <input type="text" class="copy-link-input" value="https://zub165.github.io/family-bookkeeping-react/" readonly id="web-link">
+                    <input type="text" class="copy-link-input" value="https://familybookkeeping.store/pay.html" readonly id="web-link">
                     <button class="copy-btn" onclick="copyLink('web-link')">Copy</button>
                             </div>
                                         </div>
@@ -567,7 +567,7 @@
                 <p>Read our comprehensive privacy policy and data protection information</p>
                 <a href="privacy.html" target="_blank" class="btn btn-secondary">View Privacy Policy</a>
                 <div class="copy-link-container">
-                    <input type="text" class="copy-link-input" value="https://zub165.github.io/book-keeping/privacy.html" readonly id="privacy-link">
+                    <input type="text" class="copy-link-input" value="https://familybookkeeping.store/privacy.html" readonly id="privacy-link">
                     <button class="copy-btn" onclick="copyLink('privacy-link')">Copy</button>
                                         </div>
                                     </div>
@@ -660,7 +660,7 @@
         <h2 class="section-title">Share Family Bookkeeping</h2>
         <p style="color: var(--text-light); margin-bottom: 1rem;">Share this page with your family and friends</p>
         <div class="copy-link-container" style="max-width: 600px; margin: 0 auto;">
-            <input type="text" class="copy-link-input" value="https://zub165.github.io/book-keeping/" readonly id="main-link">
+            <input type="text" class="copy-link-input" value="https://familybookkeeping.store/" readonly id="main-link">
             <button class="copy-btn" onclick="copyLink('main-link')">Copy Link</button>
             <span class="copy-success" id="copy-success" style="display: none;">✓ Copied!</span>
                             </div>
@@ -690,8 +690,8 @@
             <p style="opacity: 0.8; margin-bottom: 2rem;">Central family financial management with AI-powered insights</p>
             <div class="footer-links">
                 <a href="privacy.html">Privacy Policy</a>
-                <a href="delete-account.html">Delete Account</a>
-                <a href="https://zub165.github.io/family-bookkeeping-react/">Web App</a>
+                <a href="delete.html">Delete Account</a>
+                <a href="pay.html">Web App</a>
                 <a href="mailto:zub165@yahoo.com">Contact Us</a>
                             </div>
             <p style="margin-top: 2rem; opacity: 0.6; font-size: 0.9rem;">
@@ -748,7 +748,12 @@
         }
 
         function shareOnWhatsApp() {
-            const url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + currentUrl)}`;
+            // Tag WhatsApp shares for the taxseason2027 campaign.
+            const shareUrl = new URL(currentUrl);
+            shareUrl.searchParams.set('utm_source', 'whatsapp');
+            shareUrl.searchParams.set('utm_campaign', 'taxseason2027');
+            const message = 'Family Bookkeeping — track family expenses, miles, work hours and income in one app. Free demo: demo / Demo123! ' + shareUrl.toString();
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
 

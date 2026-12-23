@@ -132,9 +132,16 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://zub165.github.io",
+    "https://familybookkeeping.store",
+    "https://www.familybookkeeping.store",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+# Shared paywall rule for all GitHub Pages apps (https://<user>.github.io)
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r'^https://[A-Za-z0-9-]+\.github\.io$',
+]
 
 # Additional CORS settings for development
 CORS_ALLOW_ALL_ORIGINS = DEBUG  # Allow all origins in development
@@ -173,15 +180,29 @@ try:
     EMAIL_TIMEOUT = EMAIL_CONFIG['EMAIL_TIMEOUT']
 except ImportError:
     # Fallback configuration
-    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # For development
-    EMAIL_HOST = 'dedrelay.secureserver.net'
-    EMAIL_PORT = 25
-    EMAIL_USE_TLS = False
-    EMAIL_USE_SSL = False
-    EMAIL_HOST_USER = ''
-    EMAIL_HOST_PASSWORD = ''
-    DEFAULT_FROM_EMAIL = 'noreply@mywaitime.com'
-    SERVER_EMAIL = 'noreply@mywaitime.com'
+    EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
+    EMAIL_HOST = config('EMAIL_HOST', default='dedrelay.secureserver.net')
+    EMAIL_PORT = int(config('EMAIL_PORT', default=25))
+    EMAIL_USE_TLS = str(config('EMAIL_USE_TLS', default='False')).lower() == 'true'
+    EMAIL_USE_SSL = str(config('EMAIL_USE_SSL', default='False')).lower() == 'true'
+    EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+    EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+    DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@mywaitime.com')
+    SERVER_EMAIL = config('SERVER_EMAIL', default=DEFAULT_FROM_EMAIL)
+
+# Web unlock / PayPal (shared rule across apps via WEB_UNLOCK_APPS)
+PAYPAL_IPN_VERIFY_URL = config('PAYPAL_IPN_VERIFY_URL', default='https://ipnpb.paypal.com/cgi-bin/webscr')
+WEB_UNLOCK_ADMIN_SECRET = config('WEB_UNLOCK_ADMIN_SECRET', default='')
+WEB_UNLOCK_PAYPAL_RECEIVERS = [e.strip().lower() for e in config('WEB_UNLOCK_PAYPAL_RECEIVERS', default='').split(',') if e.strip()]
+# Optional JSON override for multi-app config:
+# WEB_UNLOCK_APPS_JSON='{"myapp":{"name":"My App","app_url":"https://...","code_prefix":"MYAPP","amount":"4.99","currency":"USD","receivers":["you@example.com"]}}'
+_WEB_UNLOCK_APPS_JSON = config('WEB_UNLOCK_APPS_JSON', default='')
+if _WEB_UNLOCK_APPS_JSON:
+    import json as _json
+    try:
+        WEB_UNLOCK_APPS = _json.loads(_WEB_UNLOCK_APPS_JSON)
+    except Exception:
+        WEB_UNLOCK_APPS = {}
 
 # Security settings for production
 if not DEBUG:
