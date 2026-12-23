@@ -55,12 +55,32 @@
     <div class="card">
       <h2>1. Pay with PayPal</h2>
       <div class="price" id="price"></div>
-      <a class="btn btn-pay" id="paypalLink" target="_blank" rel="noopener">Pay with PayPal</a>
+      <form id="paypalForm" action="" method="post" target="_top">
+        <input type="hidden" name="cmd" id="ppCmd" value="_xclick-subscriptions">
+        <input type="hidden" name="business" id="ppBusiness">
+        <input type="hidden" name="item_name" id="ppItemName">
+        <input type="hidden" name="item_number" id="ppItemNumber">
+        <input type="hidden" name="custom" id="ppCustom">
+        <!-- subscription pricing -->
+        <input type="hidden" name="a3" id="ppAmount">
+        <input type="hidden" name="p3" value="1">
+        <input type="hidden" name="t3" value="M">
+        <input type="hidden" name="src" value="1">
+        <input type="hidden" name="sra" value="1">
+        <input type="hidden" name="currency_code" id="ppCurrency">
+        <input type="hidden" name="no_shipping" value="1">
+        <input type="hidden" name="no_note" value="1">
+        <input type="hidden" name="return" id="ppReturn">
+        <input type="hidden" name="cancel_return" id="ppCancel">
+        <input type="hidden" name="notify_url" id="ppNotify">
+        <button class="btn btn-pay" type="submit" id="paypalBtn">Subscribe with PayPal</button>
+      </form>
+      <p class="sub" id="billingNote" style="margin:10px 0 0;"></p>
       <ol>
-        <li>Pay with the PayPal button above.</li>
-        <li>Email your PayPal receipt to <a id="contactLink"></a> with the subject “Family Bookkeeping web access”.</li>
-        <li>We reply with an unlock code.</li>
-        <li>Enter the code below once — access is saved in this browser.</li>
+        <li>Subscribe with the PayPal button above (use the email address where you want the unlock code).</li>
+        <li>After PayPal confirms payment, your unlock code is emailed automatically to your PayPal email.</li>
+        <li>Enter the code below — access is saved in this browser for the active billing period.</li>
+        <li>Each renewal payment automatically emails a new code. If you don't get it, contact <a id="contactLink"></a> with your PayPal receipt.</li>
       </ol>
     </div>
 
@@ -68,7 +88,7 @@
       <h2>2. Enter unlock code</h2>
       <form id="codeForm">
         <input id="code" placeholder="Unlock code" autocomplete="off" required>
-        <button class="btn btn-main" type="submit">Unlock web app</button>
+        <button class="btn btn-main" type="submit" id="codeBtn">Unlock web app</button>
         <p class="msg" id="codeMsg"></p>
       </form>
     </div>
@@ -94,8 +114,13 @@
     var cfg = window.PAYPAL_CONFIG;
     var $ = function (id) { return document.getElementById(id); };
 
-    function unlock() {
-      try { localStorage.setItem(cfg.storageKey, '1'); } catch (e) {}
+    function unlock(validUntil) {
+      try {
+        localStorage.setItem(cfg.storageKey, '1');
+        localStorage.setItem('flutter.web_paid', 'true');
+        if (validUntil) localStorage.setItem('flutter.web_paid_until', validUntil);
+        else localStorage.removeItem('flutter.web_paid_until');
+      } catch (e) {}
       location.href = cfg.appPath;
     }
     function show(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -103,10 +128,30 @@
     try { if (localStorage.getItem(cfg.storageKey) === '1') { location.replace(cfg.appPath); return; } } catch (e) {}
 
     $('price').textContent = cfg.priceLabel;
-    $('paypalLink').href = cfg.paypalMeUrl + '/' + cfg.amount;
     $('contactLink').textContent = cfg.contactEmail;
     $('contactLink').href = 'mailto:' + cfg.contactEmail + '?subject=' + encodeURIComponent(cfg.appName + ' web access');
     $('year').textContent = new Date().getFullYear();
+
+    // Configure PayPal checkout form (monthly subscription + IPN notify_url).
+    var base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    $('paypalForm').action = cfg.paypalCheckoutUrl || 'https://www.paypal.com/cgi-bin/webscr';
+    $('ppBusiness').value = cfg.paypalBusiness || '';
+    $('ppItemName').value = cfg.appName + ' web access (monthly)';
+    $('ppItemNumber').value = cfg.appKey || '';
+    $('ppCustom').value = cfg.appKey || '';
+    $('ppAmount').value = cfg.amount || '';
+    $('ppCurrency').value = cfg.currency || 'USD';
+    $('ppReturn').value = base + 'pay.html?paid=1';
+    $('ppCancel').value = base + 'pay.html?cancelled=1';
+    $('ppNotify').value = (cfg.apiBaseUrl || '').replace(/\/$/, '') + '/web/paypal-ipn/';
+    $('billingNote').textContent = 'Billed monthly by PayPal. You can cancel the subscription anytime in your PayPal account.';
+
+    if (/[?&]paid=1/.test(location.search)) {
+      show($('codeMsg'), 'Payment received by PayPal. Your unlock code will be emailed to your PayPal email after confirmation. Enter it below when it arrives.', true);
+    }
+    if (/[?&]expired=1/.test(location.search)) {
+      show($('codeMsg'), 'Your web access expired. Renew your monthly subscription to get a new unlock code by email.', false);
+    }
 
     var maxDemo = cfg.maxDemoUses || 3;
     var demoUses = 0;
@@ -124,8 +169,28 @@
     $('codeForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var code = $('code').value.trim().toUpperCase();
-      if (cfg.unlockCodes.indexOf(code) !== -1) { show($('codeMsg'), 'Unlocked — opening the app…', true); unlock(); }
-      else { show($('codeMsg'), 'That unlock code is not valid. Check the code in your email or contact ' + cfg.contactEmail + '.'); }
+      var msg = $('codeMsg');
+      var btn = $('codeBtn');
+      // Legacy local fallback codes.
+      if ((cfg.unlockCodes || []).indexOf(code) !== -1) {
+        show(msg, 'Unlocked - opening the app...', true); unlock(); return;
+      }
+      btn.disabled = true;
+      show(msg, 'Checking code...', true);
+      fetch(cfg.verifyUnlockUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ app_key: cfg.appKey, code: code })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        var b = res.body || {};
+        var d = b.data || {};
+        if (res.ok && b.status === 'success') { show(msg, 'Unlocked - opening the app...', true); unlock(d.valid_until); }
+        else { show(msg, b.message || ('That unlock code is not valid. Check the code in your email or contact ' + cfg.contactEmail + '.')); }
+      }).catch(function () {
+        show(msg, 'Could not verify the code right now. Check your connection and try again.');
+      }).finally(function () { btn.disabled = false; });
     });
 
     $('adminForm').addEventListener('submit', function (e) {

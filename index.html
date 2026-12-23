@@ -748,7 +748,12 @@
         }
 
         function shareOnWhatsApp() {
-            const url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + currentUrl)}`;
+            // Tag WhatsApp shares for the taxseason2027 campaign.
+            const shareUrl = new URL(currentUrl);
+            shareUrl.searchParams.set('utm_source', 'whatsapp');
+            shareUrl.searchParams.set('utm_campaign', 'taxseason2027');
+            const message = 'Family Bookkeeping — track family expenses, miles, work hours and income in one app. Free demo: demo / Demo123! ' + shareUrl.toString();
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
 

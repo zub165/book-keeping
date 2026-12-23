@@ -25,7 +25,15 @@
     var MAX_DEMO_USES = 3;
     try {
       if (localStorage.getItem(KEY) === '1') {
-        localStorage.setItem('flutter.web_paid', 'true');
+        var until = localStorage.getItem('flutter.web_paid_until');
+        var expired = until && (Date.parse(until) || 0) < Date.now();
+        if (!expired) {
+          localStorage.setItem('flutter.web_paid', 'true');
+          return;
+        }
+        // Subscription expired: require renewal/unlock.
+        localStorage.removeItem('flutter.web_paid');
+        location.replace(PREFIX + '/pay.html?expired=1');
         return;
       }
       localStorage.removeItem('flutter.web_paid');
