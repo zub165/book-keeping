@@ -1,0 +1,5 @@
+# Hostinger serves the GitHub Pages mirror. Default wasm type is text/plain,
+# which blocks Flutter web SQLite (family members never load).
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+</IfModule>
